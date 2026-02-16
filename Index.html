@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fat ’N’ Happy Catering</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #D4A857;
+      --charcoal: #2B2B2B;
+      --heather-grey: #BEBEBE;
+      --cream: #FAF6EF;
+      --terracotta: #C46A4A;
+      --olive: #6E7F4F;
+      --peach: #F2C7A5;
+      --wine: #5A2A2A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(43, 43, 43, 0.96);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links a {
+      color: #fff;
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      color: 8c92ac;
+      background: linear-gradient(
+          rgba(43, 43, 43, 0.75),
+          rgba(43, 43, 43, 0.85)
+        ),
+        url('your-hero-image.jpg') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    /* Logo watermark */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('images/FAT N Happy.png') center/contain no-repeat;
+      background-size: 60%;
+      opacity: 0.10;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 700px;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+      color: var(--peach);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 1.75rem;
+      color: #f7f3ea;
+    }
+
+    .hero-tagline {
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 0.8rem 1.6rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .btn-primary:hover {
+      background: #a9553a;
+      border-color: #a9553a;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 168, 87, 0.12);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--charcoal);
+    }
+
+    .section-subtitle {
+      color: #555;
+      margin-bottom: 1.75rem;
+      max-width: 650px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--heater-grey);
+    }
+
+    .about-highlight {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Menu preview */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+     background: #fff;
+     border-radius: 12px;
+     padding: 1.25rem 1.5rem;
+     border: 1px solid var(--heather-grey);
+    }
+
+    .menu-category {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--wine);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    .menu-item span:first-child {
+      font-weight: 500;
+    }
+
+    .menu-item span:last-child {
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      background: var(--heater-grey);
+      border-radius: 12px;
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(43, 43, 43, 0.7), transparent);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    form {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.75rem;
+      border: 1px solid var(--heater-grey);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-row {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--heater-grey);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 168, 87, 0.25);
+    }
+
+    .contact-details {
+      font-size: 0.95rem;
+    }
+
+    .contact-details p {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-highlight {
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--charcoal);
+      color: #ddd;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      border-top: 2px solid var(--gold);
+    }
+
+    footer img {
+      height: 55px;
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    @media (max-width: 800px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2.4rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="images/FAT N Happy.png" alt="Fat ’N’ Happy Catering logo" />
+        <span>Fat ’N’ Happy Catering LLC</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">Comfort Food, Elevated.</h1>
+      <p class="hero-subtitle">
+        Fat ’N’ Happy Catering brings hearty, soul-warming dishes to your weddings, parties, and corporate events—without sacrificing style.
+      </p>
+      <p class="hero-tagline">“Full plates. Full hearts. Fat ’N’ Happy.”</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn-primary">Request a Quote</a>
+        <a href="#menu" class="btn-secondary">View Sample Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-heading">About Fat ’N’ Happy</h2>
+      <p class="section-subtitle">
+        We specialize in indulgent, feel-good catering that still looks gorgeous on the plate—perfect for guests who love real food.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <p>
+            At <span class="about-highlight">Fat ’N’ Happy Catering</span>, we believe the best events are the ones where people linger at the table a little longer. Our menus are built around generous portions, bold flavors, and the kind of dishes guests talk about on the ride home.
+          </p>
+          <br />
+          <p>
+            From intimate gatherings to large celebrations, we handle the details so you can stay present, laugh louder, and leave the cleanup to us.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 0.75rem;">What We’re Known For</h3>
+          <ul style="list-style: none; padding-left: 0; font-size: 0.95rem;">
+            <li>• Crowd-pleasing comfort food with a refined twist</li>
+            <li>• Customizable menus for weddings, showers, and corporate events</li>
+            <li>• Reliable, friendly staff that treats your guests like family</li>
+            <li>• Flexible service styles: buffet, plated, family-style, or stations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Preview -->
+    <section id="menu">
+      <h2 class="section-heading">Sample Menu</h2>
+      <p class="section-subtitle">
+        Every event is unique, but here’s a taste of what we love to serve. Full menus are customized to your needs.
+      </p>
+
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h3 class="menu-category">Starters</h3>
+          <div class="menu-item">
+            <span>Smoked Gouda Mac Bites</span>
+            <span>$</span>
+          </div>
+          <div class="menu-item">
+            <span>Honey-Drizzled Cornbread Squares</span>
+            <span>$</span>
+          </div>
+          <div class="menu-item">
+            <span>Crispy Brussels with Bacon Jam</span>
+            <span>$</span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <h3 class="menu-category">Mains</h3>
+          <div class="menu-item">
+            <span>Slow-Braised Short Ribs</span>
+            <span>$</span>
+          </div>
+          <div class="menu-item">
+            <span>Buttermilk Fried Chicken</span>
+            <span>$</span>
+          </div>
+          <div class="menu-item">
+            <span>Three-Cheese Baked Mac</span>
+            <span>$</span>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <h3 class="menu-category">Sides</h3>
+          <div class="menu-item">
+            <span>Garlic Whipped Potatoes</span>
+            <span>$</span>
+          </div>
+          <div class="menu-item">
+            <span>Roasted Seasonal Vegetables</span>
+            <span>$</span>
+          </div>
+          <div class="menu-item">
+            <span>Mini Peach Cobbler Cups</span>
+            <span>$</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+      <h2 class="section-heading">Event Moments</h2>
+      <p class="section-subtitle">
+        A peek at the kind of warm, welcoming spreads and setups we love to create for our clients.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/gallery-1.jpeg" alt="Grilled Chicken" />
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/IMG_0088.jpeg" alt="Basic Event Setup" />
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/IMG_9284.jpeg" alt="Event setup" />
+          <div class="gallery-overlay"></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/IMG_0086.jpeg" alt="The work" />
+          <div class="gallery-overlay"></div>
+        </div>
+<div class="gallery-item">
+  <img src="images/IMG_9285.jpeg" alt="Veggies" />
+  <div class="gallery-overlay"></div>
+</div>
+<div class="gallery-item">
+  <img src="images/IMG_0089.jpeg" alt="Tent" />
+  <div class="gallery-overlay"></div>
+</div>
+<div class="gallery-item">
+  <img src="images/IMG_9286.jpeg" alt="Mac & Cheese" />
+  <div class="gallery-overlay"></div>
+</div>
+<div class="gallery-item">
+  <img src="images/IMG_9287.jpeg" alt="Roast Beef" />
+  <div class="gallery-overlay"></div>
+</div>
+
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+   <p>We’re happy to travel for the right event — just mention your location and we’ll see what’s possible.</p>
+</div>
+
+      <h2 class="section-heading">Let’s Get You Fat ’N’ Happy</h2>
+      <p class="section-subtitle">
+        Share a few details about your event and we’ll follow up with a custom quote and menu ideas.
+      </p>
+
+      <div class="contact-grid">
+        <form>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your full name" />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-row">
+            <label for="event-type">Event Type</label>
+            <input id="event-type" type="text" placeholder="Wedding, birthday, corporate, etc." />
+          </div>
+          <div class="form-row">
+            <label for="guests">Guest Count (approx.)</label>
+            <input id="guests" type="number" min="1" placeholder="e.g. 75" />
+          </div>
+          <div class="form-row">
+            <label for="message">Tell us about your event</label>
+            <textarea id="message" placeholder="Date, location, vibe, must-have dishes..."></textarea>
+          </
+    <section id="contact">
+ <div class="contact-details">
+  <p class="contact-highlight">Prefer to talk it through?</p>
+  <p><strong>Owner:</strong> Stephen Sampson</p>
+  <p><strong>Phone:</strong> (585) 566-4256</p>
+  <p><strong>Email:</strong> fatnhappycatering@my.com</p>
+  <p><strong>Location:</strong> 6339 Hillside Rd Bliss, NY</p>
+  <p><strong>Service Area:</strong> All surrounding regions</p>
+
+  <br>
+
+  <p><strong>Business Hours:</strong></p>
+  <p>Mon–Fri: 9 AM – 6 PM</p>
+  <p>Sat: 10 AM – 4 PM</p>
+  <p>Sun: Closed (events only)</p>
+
+  <br>
